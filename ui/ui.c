@@ -41,6 +41,10 @@ void handle_key(int ch) {
     if (ch == KEY_ENTER) {
         // select and go into quadrant
     } 
+    
+    if (ch == KEY_BACKSPACE) { // should be paired with active hover state signal on item. should also have confirmation prompt
+
+    }
 
     if (ch == 'a') {
         // add_item_prompt()

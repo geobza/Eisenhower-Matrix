@@ -38,6 +38,8 @@ void draw_screen(WINDOW *win, Quadrant q, const TaskList *tasks, int count, int 
 void delete_screen(void);
 void handle_key(int ch);
 
+void action_confirmation_prompt(Quadrant *q);
+
 void add_item_prompt(Quadrant *q);
 
 void remove_item_prompt(Quadrant *q);
