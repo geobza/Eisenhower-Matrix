@@ -12,6 +12,19 @@
  * ADD DYNAMIC ARRAY SPACING IN THE FUTURE
  * 
 */
+typedef enum {
+    Q_URGENT_IMPORTANT,
+    Q_URGENT_NOT_IMPORTANT,
+    Q_NOT_URGENT_IMPORTANT,
+    Q_NOT_URGENT_NOT_IMPORTANT,
+    Q_COUNT
+} QuadrantId;
+
+typedef enum {
+    TASK_OK,
+    TASK_ERR_FULL,
+    TASK_ERR_INVALID
+} TaskResult;
 
 typedef struct {
     WINDOW *box;
@@ -22,17 +35,17 @@ typedef struct {
 } Quadrant;
 
 typedef struct {
-    char *text[MAX_TEXT];
+    char *title[MAX_TEXT];
     Quadrant quad;
     bool completed;
 } Task;
 
 typedef struct {
-   Task *tasks[MAX_TASKS];
-   int count;
+   Task *tasks[Q_COUNT][MAX_TASKS];
+   int count[Q_COUNT];
 } TaskList;
 
-void add_task(TaskList *list, const char *text, Quadrant quad);
+TaskResult add_task(TaskList *list, const char *title, QuadrantId quad);
 void remove_task(TaskList *list, int index);
 void search_task(TaskList *list, const char *text); // match text by character like nvim // ctrl+f search
 void free_list(TaskList *list);
