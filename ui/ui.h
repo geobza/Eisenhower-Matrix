@@ -20,6 +20,11 @@
  * ENTER = select item, BACKSPACE = remove item,
  * command to add item in quadrant?
  * 
+ * 
+ * when it comes to selecting items in the quadrant:
+ * - should be able to shift items up / down
+ * - should be able to move items to different quadrants (after confirmation to avoid misinput)
+ * 
 */
 
 enum commands { ENTER, A, R, M, ESC };

@@ -45,7 +45,7 @@ typedef struct {
    int count[Q_COUNT];
 } TaskList;
 
-TaskResult add_task(TaskList *list, const char *title, QuadrantId quad);
+TaskResult add_task(TaskList *list, const char *title, QuadrantId q);
 void remove_task(TaskList *list, int index);
 void search_task(TaskList *list, const char *text); // match text by character like nvim // ctrl+f search
 void free_list(TaskList *list);
