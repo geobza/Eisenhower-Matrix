@@ -55,6 +55,10 @@ void handle_key(int ch) {
     }
 }
 
+add_item_prompt(Quadrant *q);
+remove_item_prompt(Quadrant *q);
+action_confirmation_prompt(Quadrant *q);
+
 void delete_screen(void) {
     for (int i = 0; i < 4; i++) {
         delwin(q[i].inner); 

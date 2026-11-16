@@ -1,6 +1,6 @@
 #include "item.h"
 
-void add_task(TaskList *list, const char *text, Quadrant quad) {
+TaskResult add_task(TaskList *list, const char *title, QuadrantId quad) {
     // when adding an item, create at x coordinate of inner box, stretch until end border
     // for each new item, the new item x pos must be starting at the end of the height of the prev item
     return;
