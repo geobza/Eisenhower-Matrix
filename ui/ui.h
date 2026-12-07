@@ -7,6 +7,7 @@
 #define QUADRANT_WIDTH 100
 #define QUADRANT_HEIGHT 100
 
+
 /*
  * UI PLAN: *
  * - be able to navigate UI through typing commands, and through arrow keys / vim motions
@@ -48,6 +49,13 @@ static void draw_title(const Quadrant *q, bool highlighted) {
     mvwprintw(q->box, 0, 2, " %s ", q->title);
     if (highlighted) wattroff(q->box, A_REVERSE);
     wrefresh(q->box); 
+}
+
+static void highlight_title(const Quadrant *q, bool highlighted) {
+    if (highlighted) wattron(q->box, COLOR_PAIR(1) | A_REVERSE);
+    mvwprintw(q->box, 0, 2, " %s ", q->title);
+    if (highlighted) wattroff(q->box, COLOR_PAIR(1) | A_REVERSE);
+    wrefresh(q->box);
 }
 
 #endif

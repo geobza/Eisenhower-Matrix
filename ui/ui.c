@@ -12,6 +12,11 @@ static void init_quadrant(Quadrant *q, const char *title, int h, int w, int y, i
 void init_screen(void) {
 
     initscr();
+    start_color();
+    use_default_colors();
+    init_pair(1, COLOR_GREEN, -1);
+    set_escdelay(25);
+    timeout(500);
     cbreak;
     noecho();
     keypad(stdscr, TRUE);
@@ -31,6 +36,18 @@ void init_screen(void) {
 }
 
 void handle_key(int ch) { 
+    static bool insert = false, blink_on = false;
+
+    if (insert) {
+        if (ch == ERR) {
+            blink_on = !blink_on;
+            highlight_title(&q[active], blink_on);
+        } else if (ch == 27 || ch == KEY_ENTER || ch == '\n') { // leave insert mode
+            insert = false;
+            draw_title(&q[active], true);
+        }
+        return;
+    }
     if (ch == '\t') {
         int prev = active;
         active = (active + 1) % 4;
@@ -38,22 +55,24 @@ void handle_key(int ch) {
         draw_title(&q[active], true);
     }
 
-    if (ch == KEY_RIGHT || ch == KEY_LEFT) {
+    if (ch == KEY_RIGHT || ch == KEY_LEFT || ch == 'h' || ch == 'l') {
         int prev = active;
         active ^= 1;
         draw_title(&q[prev], false);
         draw_title(&q[active], true);
     }
     
-    if (ch == KEY_UP || ch == KEY_DOWN) {
+    if (ch == KEY_UP || ch == KEY_DOWN || ch == 'k' || ch == 'j') {
         int prev = active;
         active ^= 2;
         draw_title(&q[prev], false);
         draw_title(&q[active], true);
     }
 
-    if (ch == KEY_ENTER) {
-        // select and go into quadrant
+    if (ch == KEY_ENTER || ch == '\n' || ch == 'i') { // select and go into quadrant
+        insert = true;
+        blink_on = true;
+        highlight_title(&q[active], blink_on);
     } 
     
     if (ch == KEY_BACKSPACE) { // should be paired with active hover state signal on item. should also have confirmation prompt
