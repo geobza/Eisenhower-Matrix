@@ -75,16 +75,12 @@ void handle_key(int ch) {
         highlight_title(&q[active], blink_on);
     } 
     
-    if (ch == KEY_BACKSPACE) { // should be paired with active hover state signal on item. should also have confirmation prompt
-
+    if ((ch == KEY_BACKSPACE || ch == 'd') && insert == true) { // should be paired with active hover state signal on item. should also have confirmation prompt
+    // remove_item_prompt()
     }
 
-    if (ch == 'a') {
+    if (ch == 'a' && insert == true) {
         // add_item_prompt()
-    }
-    
-    if (ch == 'd') {
-        // remove_item_prompt()
     }
 }
 
