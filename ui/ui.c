@@ -38,6 +38,20 @@ void handle_key(int ch) {
         draw_title(&q[active], true);
     }
 
+    if (ch == KEY_RIGHT || ch == KEY_LEFT) {
+        int prev = active;
+        active ^= 1;
+        draw_title(&q[prev], false);
+        draw_title(&q[active], true);
+    }
+    
+    if (ch == KEY_UP || ch == KEY_DOWN) {
+        int prev = active;
+        active ^= 2;
+        draw_title(&q[prev], false);
+        draw_title(&q[active], true);
+    }
+
     if (ch == KEY_ENTER) {
         // select and go into quadrant
     } 
@@ -55,9 +69,9 @@ void handle_key(int ch) {
     }
 }
 
-add_item_prompt(Quadrant *q);
-remove_item_prompt(Quadrant *q);
-action_confirmation_prompt(Quadrant *q);
+//add_item_prompt(Quadrant *q);
+//remove_item_prompt(Quadrant *q);
+//action_confirmation_prompt(Quadrant *q);
 
 void delete_screen(void) {
     for (int i = 0; i < 4; i++) {
