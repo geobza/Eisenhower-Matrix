@@ -17,7 +17,7 @@ void init_screen(void) {
     init_pair(1, COLOR_GREEN, -1);
     set_escdelay(25);
     timeout(500);
-    cbreak;
+    cbreak();
     noecho();
     keypad(stdscr, TRUE);
     curs_set(0);
@@ -45,6 +45,10 @@ void handle_key(int ch) {
         } else if (ch == 27 || ch == KEY_ENTER || ch == '\n') { // leave insert mode
             insert = false;
             draw_title(&q[active], true);
+        } else if (ch == 'a') {
+            add_item_prompt(&q[active]);
+        } else if (ch == KEY_BACKSPACE || ch == 'd') {
+            remove_item_prompt(&q[active]);
         }
         return;
     }
@@ -74,14 +78,6 @@ void handle_key(int ch) {
         blink_on = true;
         highlight_title(&q[active], blink_on);
     } 
-    
-    if ((ch == KEY_BACKSPACE || ch == 'd') && insert == true) { // should be paired with active hover state signal on item. should also have confirmation prompt (e.g., "are you sure?")
-    // remove_item_prompt()
-    }
-
-    if (ch == 'a' && insert == true) {
-        add_item_prompt(&q[active]);
-    }
 }
 
 void add_item_prompt(Quadrant *q) {
@@ -89,6 +85,24 @@ void add_item_prompt(Quadrant *q) {
     // once the user confirms their the choice the screen should delete and the item should be added
 
     // ability to configure future UI options: either through full window overlay or hovering panel with potential transparency
+    WINDOW *win = newwin(10, 40, 2, 4);
+    PANEL *panel = new_panel(win);
+    box(win, 0, 0);
+    mvwprintw(win, 1, 2, "Add to: %s", q->title);
+    mvwprintw(win, 8, 2, "Press any key to close...");
+
+    update_panels();
+    doupdate();
+    wgetch(win);
+    del_panel(panel);
+    delwin(win);
+    update_panels();
+
+    for (int i = 0; i < 4; i++) {
+        touchwin(q[i].box);
+        wnoutrefresh(q[i].box);
+    }
+    doupdate();
 
     return;
 }

@@ -2,6 +2,7 @@
 #define UI_H
 
 #include <ncurses.h>
+#include <panel.h>
 #include <stdbool.h>
 #include "item/item.h"
 #define QUADRANT_WIDTH 100
