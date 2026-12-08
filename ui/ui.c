@@ -75,16 +75,21 @@ void handle_key(int ch) {
         highlight_title(&q[active], blink_on);
     } 
     
-    if ((ch == KEY_BACKSPACE || ch == 'd') && insert == true) { // should be paired with active hover state signal on item. should also have confirmation prompt
+    if ((ch == KEY_BACKSPACE || ch == 'd') && insert == true) { // should be paired with active hover state signal on item. should also have confirmation prompt (e.g., "are you sure?")
     // remove_item_prompt()
     }
 
     if (ch == 'a' && insert == true) {
-        // add_item_prompt()
+        add_item_prompt(&q[active]);
     }
 }
 
 void add_item_prompt(Quadrant *q) {
+    // draw blank canvas, prompt for title and optional description
+    // once the user confirms their the choice the screen should delete and the item should be added
+
+    // ability to configure future UI options: either through full window overlay or hovering panel with potential transparency
+
     return;
 }
 void remove_item_prompt(Quadrant *q) {

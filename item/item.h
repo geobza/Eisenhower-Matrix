@@ -36,6 +36,7 @@ typedef struct {
 
 typedef struct {
     char *title[MAX_TEXT];
+    char *desc[MAX_TEXT];
     Quadrant quad;
     bool completed;
 } Task;
