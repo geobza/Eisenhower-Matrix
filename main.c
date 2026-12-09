@@ -3,7 +3,7 @@
 #include "ui/ui.h"
 #include <ncurses.h>
 
-int main(int argc, char* argv[]) {
+int main() {
 
     init_screen();
     int ch;
