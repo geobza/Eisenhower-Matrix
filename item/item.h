@@ -6,6 +6,7 @@
 
 #include <stdbool.h>
 #include <ncurses.h>
+#include <iostream>
 
 /* 
  *
